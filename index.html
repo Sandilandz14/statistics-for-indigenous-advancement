@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistics for Indigenous Advancement | Safety & Inequality Dashboard</title>
+  <meta name="description" content="Quarterly South African safety, food-poisoning, poverty, income, transport and education dashboard using evidence-rated public-interest data." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Statistics for Indigenous Advancement home">
+        <span class="brand-mark">SIA</span>
+        <span class="brand-copy">
+          <strong>Statistics for Indigenous Advancement</strong>
+          <small>Evidence • Safety • Inequality</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#crime">Crime Tracker</a>
+        <a href="#food-safety">Food Safety</a>
+        <a href="#inequality">Inequality</a>
+        <a href="#transport">Transport</a>
+        <a href="#education">Education</a>
+        <a href="#poverty">Poverty</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-pad">
+      <div class="hero-content">
+        <p class="eyebrow">Quarterly public-interest dashboard</p>
+        <h1>Crime, child food safety, and inequality — tracked with evidence.</h1>
+        <p class="hero-text">
+          A data-led platform for understanding safety risks, child food-poisoning cases, income inequality,
+          transport divides, education outcomes, and poverty lines in South Africa.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#overview">View dashboard</a>
+          <a class="btn ghost" href="#methodology">Read methodology</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Data update information">
+        <span class="status-pill" id="dataStatus">Loading data...</span>
+        <h2 id="releaseQuarter">Quarterly Release</h2>
+        <p id="releaseSummary">Data refresh schedule and source notes will appear here.</p>
+        <dl class="mini-stats">
+          <div>
+            <dt>Refresh cycle</dt>
+            <dd>Every 3 months</dd>
+          </div>
+          <div>
+            <dt>Source rule</dt>
+            <dd>Official first</dd>
+          </div>
+          <div>
+            <dt>Evidence rating</dt>
+            <dd>Required</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="overview" class="section-pad dashboard-grid" aria-label="Dashboard overview cards">
+      <article class="metric-card">
+        <span class="metric-label">Tracked safety incidents</span>
+        <strong class="metric-value" id="totalIncidents">—</strong>
+        <small>Crime and food-safety records in current dataset</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Child food-safety cases</span>
+        <strong class="metric-value" id="foodCaseCount">—</strong>
+        <small>Confirmed, official, media-reported, or under investigation</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Poverty indicators</span>
+        <strong class="metric-value" id="povertyCount">—</strong>
+        <small>Food, lower-bound, and upper-bound poverty lines</small>
+      </article>
+      <article class="metric-card warning-card">
+        <span class="metric-label">Legal safeguard</span>
+        <strong class="metric-value">No assumptions</strong>
+        <small>Nationality is displayed only when officially verified</small>
+      </article>
+    </section>
+
+    <section id="crime" class="section-pad split-section">
+      <div class="section-copy">
+        <p class="eyebrow">Feature 01</p>
+        <h2>Crime, Safety & Accountability Tracker</h2>
+        <p>
+          Tracks public safety cases with careful legal wording. The dashboard separates allegation,
+          arrest, charge, conviction, and dismissal so the public record remains fair and defensible.
+        </p>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Case records</h3>
+          <div class="filter-row">
+            <label>
+              Province
+              <select id="crimeProvinceFilter">
+                <option value="all">All provinces</option>
+              </select>
+            </label>
+            <label>
+              Evidence
+              <select id="crimeEvidenceFilter">
+                <option value="all">All evidence levels</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Province</th>
+                <th>Status</th>
+                <th>Nationality field</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="crimeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="food-safety" class="section-pad">
+      <div class="section-heading">
+        <p class="eyebrow">Feature 02</p>
+        <h2>Child Food Poisoning & Spaza Safety Monitor</h2>
+        <p>
+          Focuses on children, suspected food sources, chemical or pesticide concerns, official responses,
+          and case status. It avoids linking cases to nationality unless an official source confirms it.
+        </p>
+      </div>
+      <div class="cards-grid" id="foodSafetyCards"></div>
+    </section>
+
+    <section id="inequality" class="section-pad split-section reverse">
+      <div class="section-copy">
+        <p class="eyebrow">Feature 03</p>
+        <h2>Inequality: The Elephant in the Room</h2>
+        <p>
+          Tracks income, wealth, education, movement, and poverty differences that shape the everyday
+          realities of Black South Africans and minority groups.
+        </p>
+      </div>
+      <div class="chart-panel">
+        <div class="panel-header">
+          <h3>Income comparison</h3>
+          <small>Sample structure. Replace values with official Stats SA data.</small>
+        </div>
+        <div id="incomeChart" class="chart"></div>
+      </div>
+    </section>
+
+    <section id="transport" class="section-pad split-section">
+      <div class="section-copy">
+        <p class="eyebrow">Feature 04</p>
+        <h2>Plane vs Bus: The Transport Divide</h2>
+        <p>
+          Shows how movement reflects class: who can fly, who depends on buses, trains, taxis,
+          walking, and how transport costs reduce household opportunity.
+        </p>
+      </div>
+      <div class="chart-panel">
+        <div class="panel-header">
+          <h3>Transport access profile</h3>
+          <small>Use this as a category model for real household travel data.</small>
+        </div>
+        <div id="transportChart" class="chart"></div>
+      </div>
+    </section>
+
+    <section id="education" class="section-pad split-section reverse">
+      <div class="section-copy">
+        <p class="eyebrow">Feature 05</p>
+        <h2>Education Pipeline: Enrolment to Graduation</h2>
+        <p>
+          Follows the pipeline from school enrolment, dropout, matric completion, university entry,
+          graduation, and youth exclusion from employment or education.
+        </p>
+      </div>
+      <div class="chart-panel">
+        <div class="panel-header">
+          <h3>Education pipeline</h3>
+          <small>Sample flow values for dashboard design.</small>
+        </div>
+        <div id="educationChart" class="chart"></div>
+      </div>
+    </section>
+
+    <section id="poverty" class="section-pad">
+      <div class="section-heading">
+        <p class="eyebrow">Feature 06</p>
+        <h2>Poverty Line Reality Check</h2>
+        <p>
+          Displays food poverty, lower-bound poverty, and upper-bound poverty lines. The feature can be expanded
+          by province, household size, child dependency, and employment status.
+        </p>
+      </div>
+      <div class="poverty-grid" id="povertyCards"></div>
+    </section>
+
+    <section id="methodology" class="section-pad methodology">
+      <div class="section-heading">
+        <p class="eyebrow">Methodology</p>
+        <h2>Evidence rules built into the product</h2>
+      </div>
+      <div class="method-grid">
+        <article>
+          <h3>1. Official source priority</h3>
+          <p>SAPS, Stats SA, court records, government statements, and regulator publications are preferred over social media claims.</p>
+        </article>
+        <article>
+          <h3>2. Nationality safeguard</h3>
+          <p>Nationality is hidden or marked “not officially confirmed” unless it appears in an official source.</p>
+        </article>
+        <article>
+          <h3>3. Legal-stage wording</h3>
+          <p>The interface distinguishes suspect, accused, charged, convicted, dismissed, and under investigation.</p>
+        </article>
+        <article>
+          <h3>4. Quarterly updates</h3>
+          <p>The data model includes release quarter, date range, source notes, and next refresh date.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for Statistics for Indigenous Advancement. Replace sample data with verified official datasets before publication.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

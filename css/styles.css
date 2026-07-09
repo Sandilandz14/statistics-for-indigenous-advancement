@@ -1,0 +1,521 @@
+:root {
+  --ochre: #a0522d;
+  --ochre-dark: #74391f;
+  --slate: #243d3d;
+  --slate-soft: #385c5c;
+  --bone: #f7f2ea;
+  --sand: #eadcc6;
+  --gold: #d7a326;
+  --ink: #1b1b18;
+  --muted: #6f6860;
+  --white: #ffffff;
+  --danger: #8f2e1d;
+  --success: #2f6b4f;
+  --radius-xl: 28px;
+  --radius-md: 16px;
+  --shadow: 0 18px 60px rgba(27, 27, 24, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bone);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 242, 234, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(36, 61, 61, 0.12);
+}
+
+.nav-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--slate);
+  color: var(--bone);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.brand-copy {
+  display: grid;
+  line-height: 1.2;
+}
+
+.brand-copy small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+
+.nav-links a {
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+  border-color: var(--gold);
+}
+
+.nav-toggle {
+  display: none;
+  background: var(--slate);
+  color: var(--white);
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+.section-pad {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 22px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: 34px;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+}
+
+.hero-content {
+  padding: 42px 0;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--ochre);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 5.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+  margin-bottom: 24px;
+  color: var(--slate);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--slate);
+  margin-bottom: 18px;
+}
+
+h3 {
+  color: var(--slate);
+  margin-bottom: 8px;
+}
+
+.hero-text,
+.section-copy p,
+.section-heading p {
+  color: var(--muted);
+  font-size: 1.06rem;
+  max-width: 760px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 999px;
+  padding: 0 20px;
+  font-weight: 800;
+}
+
+.btn.primary {
+  background: var(--ochre);
+  color: var(--white);
+}
+
+.btn.ghost {
+  border: 1px solid rgba(36, 61, 61, 0.25);
+  color: var(--slate);
+}
+
+.hero-card,
+.panel,
+.chart-panel,
+.method-grid article,
+.metric-card,
+.food-card,
+.poverty-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(36, 61, 61, 0.12);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+
+.hero-card {
+  padding: 28px;
+}
+
+.status-pill,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(215, 163, 38, 0.18);
+  color: var(--ochre-dark);
+}
+
+.mini-stats {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+}
+
+.mini-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(36, 61, 61, 0.12);
+}
+
+.mini-stats dt {
+  color: var(--muted);
+}
+
+.mini-stats dd {
+  margin: 0;
+  font-weight: 900;
+  color: var(--slate);
+}
+
+.dashboard-grid,
+.cards-grid,
+.poverty-grid,
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.metric-card {
+  padding: 22px;
+}
+
+.metric-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.metric-value {
+  display: block;
+  margin: 10px 0;
+  color: var(--slate);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1;
+}
+
+.warning-card {
+  background: rgba(215, 163, 38, 0.14);
+}
+
+.split-section {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  gap: 34px;
+  align-items: start;
+}
+
+.split-section.reverse {
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+}
+
+.split-section.reverse .section-copy {
+  order: 2;
+}
+
+.panel,
+.chart-panel {
+  padding: 24px;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.panel-header small {
+  color: var(--muted);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-row label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+select {
+  border: 1px solid rgba(36, 61, 61, 0.18);
+  background: var(--white);
+  border-radius: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--slate);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(36, 61, 61, 0.1);
+  vertical-align: top;
+}
+
+th {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+td strong {
+  color: var(--slate);
+}
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.cards-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.food-card,
+.poverty-card {
+  padding: 22px;
+}
+
+.food-card .meta,
+.poverty-card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.food-card p,
+.poverty-card p,
+.method-grid p {
+  color: var(--muted);
+}
+
+.chart {
+  width: 100%;
+  min-height: 340px;
+}
+
+.chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-label {
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+.chart-value {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--slate);
+}
+
+.poverty-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.poverty-amount {
+  display: block;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--slate);
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+.methodology {
+  padding-top: 30px;
+}
+
+.method-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.method-grid article {
+  padding: 22px;
+}
+
+.site-footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 22px 60px;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .split-section,
+  .split-section.reverse {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .split-section.reverse .section-copy {
+    order: initial;
+  }
+
+  .dashboard-grid,
+  .cards-grid,
+  .poverty-grid,
+  .method-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel-header {
+    display: grid;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 78px;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid rgba(36, 61, 61, 0.12);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .dashboard-grid,
+  .cards-grid,
+  .poverty-grid,
+  .method-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-pad {
+    padding: 48px 18px;
+  }
+
+  .brand-copy small {
+    display: none;
+  }
+}

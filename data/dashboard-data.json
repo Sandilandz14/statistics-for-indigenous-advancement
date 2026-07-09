@@ -1,0 +1,136 @@
+{
+  "release": {
+    "quarter": "Demo Q2 2026",
+    "dateRange": "2026-04-01 to 2026-06-30",
+    "lastUpdated": "2026-07-09",
+    "nextUpdate": "2026-10-09",
+    "summary": "Prototype data structure for quarterly updates. Replace sample values with SAPS, Stats SA, court, regulator and government-sourced records before publication."
+  },
+  "crimeCases": [
+    {
+      "id": "CR-001",
+      "title": "Organised retail extortion investigation",
+      "province": "Western Cape",
+      "status": "Under investigation",
+      "legalStage": "Suspect not convicted",
+      "nationality": "Not officially confirmed",
+      "nationalityEvidence": "Hidden until official source confirms it",
+      "evidenceRating": "Media-reported",
+      "sourceType": "News report pending official confirmation"
+    },
+    {
+      "id": "CR-002",
+      "title": "Food safety enforcement arrest",
+      "province": "Gauteng",
+      "status": "Charged",
+      "legalStage": "Accused, not convicted",
+      "nationality": "Officially confirmed in court record only",
+      "nationalityEvidence": "Display only when verified",
+      "evidenceRating": "Official",
+      "sourceType": "Court or government source required"
+    },
+    {
+      "id": "CR-003",
+      "title": "Counterfeit goods and unsafe food raid",
+      "province": "KwaZulu-Natal",
+      "status": "Reported",
+      "legalStage": "No conviction",
+      "nationality": "Not officially confirmed",
+      "nationalityEvidence": "Do not infer from names, accents, shop ownership or social media claims",
+      "evidenceRating": "Under investigation",
+      "sourceType": "Inspection report pending"
+    },
+    {
+      "id": "CR-004",
+      "title": "Violent crime conviction record",
+      "province": "Eastern Cape",
+      "status": "Convicted",
+      "legalStage": "Convicted",
+      "nationality": "Display only if court judgment states it",
+      "nationalityEvidence": "Court judgment required",
+      "evidenceRating": "Confirmed",
+      "sourceType": "Court judgment"
+    }
+  ],
+  "foodSafetyCases": [
+    {
+      "id": "FS-001",
+      "title": "Child food-poisoning cluster",
+      "province": "Gauteng",
+      "childrenAffected": 6,
+      "suspectedSource": "Food item under investigation",
+      "chemicalConcern": "Pesticide/organophosphate concern to be verified",
+      "status": "Under investigation",
+      "evidenceRating": "Official",
+      "response": "Track health department, SAPS, municipal and regulator updates."
+    },
+    {
+      "id": "FS-002",
+      "title": "School-area snack illness report",
+      "province": "Free State",
+      "childrenAffected": 18,
+      "suspectedSource": "Snack product or informal retail source",
+      "chemicalConcern": "Unknown pending laboratory result",
+      "status": "Reported",
+      "evidenceRating": "Media-reported",
+      "response": "Require lab result before marking chemical cause as confirmed."
+    },
+    {
+      "id": "FS-003",
+      "title": "Spaza shop inspection action",
+      "province": "Limpopo",
+      "childrenAffected": 0,
+      "suspectedSource": "Expired goods discovered during inspection",
+      "chemicalConcern": "None confirmed",
+      "status": "Regulatory action",
+      "evidenceRating": "Official",
+      "response": "Track notices, fines, closures, reopenings and compliance certificates."
+    }
+  ],
+  "inequality": {
+    "incomeComparison": [
+      { "group": "Black African", "averageIncomeIndex": 35 },
+      { "group": "Coloured", "averageIncomeIndex": 48 },
+      { "group": "Indian/Asian", "averageIncomeIndex": 76 },
+      { "group": "White", "averageIncomeIndex": 100 }
+    ],
+    "transportProfile": [
+      { "category": "Walking", "share": 22 },
+      { "category": "Minibus taxi", "share": 38 },
+      { "category": "Bus", "share": 14 },
+      { "category": "Train", "share": 6 },
+      { "category": "Private car", "share": 17 },
+      { "category": "Domestic flight", "share": 3 }
+    ],
+    "educationPipeline": [
+      { "stage": "School enrolment", "people": 100 },
+      { "stage": "Matric completion", "people": 64 },
+      { "stage": "University entry", "people": 20 },
+      { "stage": "Graduation", "people": 12 },
+      { "stage": "Postgraduate", "people": 4 }
+    ],
+    "povertyLines": [
+      {
+        "name": "Food poverty line",
+        "amount": 796,
+        "currency": "ZAR",
+        "period": "per person per month",
+        "description": "Minimum amount required to afford enough food for basic daily energy needs."
+      },
+      {
+        "name": "Lower-bound poverty line",
+        "amount": 1415,
+        "currency": "ZAR",
+        "period": "per person per month",
+        "description": "Food poverty line plus essential non-food items, assuming spending trade-offs."
+      },
+      {
+        "name": "Upper-bound poverty line",
+        "amount": 2846,
+        "currency": "ZAR",
+        "period": "per person per month",
+        "description": "Food and non-food basic needs threshold for broader poverty measurement."
+      }
+    ]
+  }
+}

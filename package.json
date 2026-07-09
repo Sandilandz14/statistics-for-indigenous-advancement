@@ -1,0 +1,15 @@
+{
+  "name": "sia-safety-inequality-dashboard",
+  "version": "1.0.0",
+  "description": "Quarterly crime, food safety and inequality dashboard prototype for Statistics for Indigenous Advancement.",
+  "type": "module",
+  "scripts": {
+    "start": "node api/server.js",
+    "dev": "node api/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.3"
+  },
+  "devDependencies": {}
+}
